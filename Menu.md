@@ -1,4 +1,4 @@
-This is the basic menu structure.
+Here is the menu structure:
 
 # Home
 > Welcome to Wizard Poker!
