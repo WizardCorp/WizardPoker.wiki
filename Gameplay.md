@@ -24,7 +24,7 @@ At the beginning of a game, both players must choose a deck of cards that he'll 
 1. In the player's _stack_, thus invisible to him.
 2. In the player's _hand_, ready to be used.
 3. On the table (only for creatures), once it has been used.
-3. Discarded (only for spells), once it has been used.
+3. Discarded once it has been used (for spells) or used then killed (for creatures).
 
 # Turns
 The first turn goes to one of the players at random. Once his turn is over, the turn goes to his opponent, and so on. The player who has the turn is called the _active player_.
