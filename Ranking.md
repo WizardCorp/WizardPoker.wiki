@@ -1,0 +1,1 @@
+For now ranking is not used for matchmaking, it's simply an attribute that holds the number of wins and losses for each player.
