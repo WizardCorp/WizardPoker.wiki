@@ -42,3 +42,14 @@ Energy points allow the active player to use his cards. At every turn, the activ
 
 #Life points
 Life points allow players to live. If a player runs out of life points, he loses the ability to live, therefore he dies. Dying is pretty weak and stupid, so if a player dies, he loses the game. Both players start with 20 life points each, and can gain or lose some of them with the use of cards. In addition, every time a player becomes active, if his stack of cards is empty, he loses 5 life points.
+
+# Combat
+
+
+> Le joueur jouant son tour peut utiliser les créatures présentes sur le plateau
+placées lors des tours précédents pour attaquer un adversaire.
+Si une créature attaque le joueur adverse, les points de vie de ce dernier sont
+réduits d’un montant égal à la valeur d’attaque de la créature.
+Si une créature attaque une créature adverse, les points de vie de chacune
+des deux sont réduits de la valeur d’attaque de l’autre. 
+Quand une créature meurt (points de vie ≤ 0) elle est défaussée.
