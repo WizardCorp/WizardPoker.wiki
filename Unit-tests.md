@@ -35,3 +35,11 @@ Boost give us some macro to perform various forms of checks, I listed some of th
 `BOOST_CHECK` tests the expression, and if it is false, it logs it and then continues.
 `BOOST_REQUIRE` tests the expression, and if this is false, it stops the current test case. This is used when the following code have no sense if the expression is false.
 `*_EQUAL` should be used to check equality between two expressions rather than using `==` because it display useful debug info on the values if the test fails. Note that this variant can be used only if both expressions can be printed with `std::cout` (I don't think this is noted in the Boost doc, but I saw this when compiling my tests on another project).
+
+## Compilation
+
+The tests compilation is inserted inside the global compiling process. To perform the tests, go inside the "bin" directory and execute `./WizardPoker_tests`. Several parameters can be given to the test program including:
+
++ `--log_level=<all/errors/warnings>` to precise the verbose level (`all outputs every entering/leaving/test performing/test result);
++ `--catch_system_errors=<no/yes>` default value is `yes`, yet it **must** be set to `no` in order to perform all the tests correctly: anything needing the `Client` class does not work if this is not set. Reason is probably related to the internal implementation of the SFML network management which probably uses `fork` or equivalent and then BOOST panics and stops;
++ others that you may find [here](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference.html).
