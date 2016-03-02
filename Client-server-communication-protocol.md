@@ -7,12 +7,20 @@ This documentation would be hard to write in the code because that will make the
 
 ## Structure
 The packets are listed here by their headers. A packet header is an constant of the enumeration `TransferType`.
-Each header has an associated context, expected data following the header in the packet and a direction (server->client, client->server or both). If the data is not specified for a given direction (even not specified as nothing), that means that the packet is not meant to be sent in that direction: if a packet has the field **Client -> server data:** nothing but no field **Server -> client data:**, that means that this packet is only sent by the client to the server, with no data.
+Each header has an associated context, expected data following the header in the packet and a direction (server->client, client->server or both). If the data is not specified for a given direction (even not specified as nothing), that means that the packet is not meant to be sent in that direction: if a packet has the field
+> **Client -> server data:** nothing
 
-The packets are also split into several categories, depending on their contexts.
+but no field
+> **Server -> client data:** (...)
+
+that means that this packet is only sent by the client to the server, with no data.
+
+The packets are split into several categories, depending on their contexts.
 
 ## Packets
-
+### List of categories
+* [Chat](#chat)
+* [Connection/registering](#connectionregistering)
 ### Chat
 - `CHAT_PLAYER_IP`
   - **Context:** used in pre-chat communications
@@ -43,52 +51,39 @@ The packets are also split into several categories, depending on their contexts.
 ### Connection/registering
 
 - `GAME_CONNECTION`
-  - **Context:** Used in the home state
-  - **Meaning:** The user authenticates to the server
+  - **Context:** used in the home state
+  - **Meaning:** the user authenticates to the server
   - **Client -> server data:**
     - `std::string` the user name
     - `std::string` the user password
     - `sf::Uint16` the chat listening port
 
 - `GAME_WRONG_IDENTIFIERS`
-  - **Context:** 
-  - **Meaning:** 
-  - **Client -> server data:**
-    - ` ` 
-  - **Server -> client data:**
-    - ` ` 
+  - **Context:** response to `GAME_CONNECTION`
+  - **Meaning:** the user tried to authenticates but gives wrong identifiers
+  - **Server -> client data:** noting
 
 - `GAME_ALREADY_CONNECTED`
-  - **Context:** 
-  - **Meaning:** 
-  - **Client -> server data:**
-    - ` ` 
-  - **Server -> client data:**
-    - ` ` 
+  - **Context:** response to `GAME_CONNECTION`
+  - **Meaning:** the user tried to authenticates but is already connected
+  - **Server -> client data:** nothing
 
 - `GAME_REGISTERING`
-  - **Context:** 
-  - **Meaning:** 
+  - **Context:** used in the home state
+  - **Meaning:** a new user register to the server
   - **Client -> server data:**
-    - ` ` 
-  - **Server -> client data:**
-    - ` ` 
+    - `std::string` the user name
+    - `std::string` the user password
 
 - `GAME_USERNAME_NOT_AVAILABLE`
-  - **Context:** 
-  - **Meaning:** 
-  - **Client -> server data:**
-    - ` ` 
-  - **Server -> client data:**
-    - ` ` 
+  - **Context:** response to `GAME_REGISTERING`
+  - **Meaning:** a new user wants to register but the user name is already taken
+  - **Server -> client data:** nothing
 
 - `GAME_FAILED_TO_REGISTER`
-  - **Context:** 
-  - **Meaning:** 
-  - **Client -> server data:**
-    - ` ` 
-  - **Server -> client data:**
-    - ` ` 
+  - **Context:** response to `GAME_REGISTERING`
+  - **Meaning:** a new user wants to register but another error than `GAME_USERNAME_NOT_AVAILABLE` occurred
+  - **Server -> client data:** nothing
 
 - `GAME_REQUEST`
   - **Context:** 
