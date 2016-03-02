@@ -40,6 +40,6 @@ Boost give us some macro to perform various forms of checks, I listed some of th
 
 The tests compilation is inserted inside the global compiling process. To perform the tests, go inside the "bin" directory and execute `./WizardPoker_tests`. Several parameters can be given to the test program including:
 
-+ `--log_level=<all/errors/warnings>` to precise the verbose level (`all outputs every entering/leaving/test performing/test result);
++ `--log_level=<all/errors/warnings>` to precise the verbose level (`all` outputs every entering/leaving/test performing/test result);
 + `--catch_system_errors=<no/yes>` default value is `yes`, yet it **must** be set to `no` in order to perform all the tests correctly: anything needing the `Client` class does not work if this is not set. Reason is probably related to the internal implementation of the SFML network management which probably uses `fork` or equivalent and then BOOST panics and stops;
 + others that you may find [here](http://www.boost.org/doc/libs/1_60_0/libs/test/doc/html/boost_test/utf_reference/rt_param_reference.html).
