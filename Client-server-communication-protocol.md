@@ -7,7 +7,7 @@ This documentation would be hard to write in the code because that will make the
 
 ## Structure
 The packets are listed here by their headers. A packet header is an constant of the enumeration `TransferType`.
-Each header has an associated context, expected data following the header in the packet and a direction (server->client, client->server or both).
+Each header has an associated context, expected data following the header in the packet and a direction (server->client, client->server or both). If the data is not specified for a given direction (even not specified as nothing), that means that the packet is not meant to be sent in that direction: if a packet has the field **Client -> server data:** nothing but no field **Server -> client data:**, that means that this packet is only sent by the client to the server, with no data.
 
 The packets are also split into several categories, depending on their contexts.
 
@@ -40,13 +40,15 @@ The packets are also split into several categories, depending on their contexts.
   - **Meaning:** tells that the other player wants to end the conversation
   - **Client -> client data:** nothing
 
+### Connection/registering
+
 - `GAME_CONNECTION`
-  - **Context:** 
-  - **Meaning:** 
+  - **Context:** Used in the home state
+  - **Meaning:** The user authenticates to the server
   - **Client -> server data:**
-    - ` ` 
-  - **Server -> client data:**
-    - ` ` 
+    - `std::string` the user name
+    - `std::string` the user password
+    - `sf::Uint16` the chat listening port
 
 - `GAME_WRONG_IDENTIFIERS`
   - **Context:** 
