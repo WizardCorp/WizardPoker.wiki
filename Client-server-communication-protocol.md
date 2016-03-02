@@ -15,7 +15,8 @@ The packets are also split into several categories, depending on their contexts.
 
 ### Chat
 - `CHAT_PLAYER_IP`
-  - **Context:** Used in pre-chat communications (getting the addresses and ports)
+  - **Context:** used in pre-chat communications
+  - **Meaning:** getting the addresses and ports of both clients
   - **Client -> server data (effectively start a chat from caller to callee):**
     - `std::string` the name of the caller
     - `std::string` the name of the callee
@@ -27,3 +28,343 @@ The packets are also split into several categories, depending on their contexts.
     - `sf::Uint16` the port of the caller
     - `std::string` the name of the callee
     - `std::string` the name of the caller
+
+- `CHAT_MESSAGE`
+  - **Context:** used during the chat communications
+  - **Meaning:** send a message to the other client
+  - **Client -> client data:**
+    - `std::string` the message to send to the other client
+
+- `CHAT_QUIT`
+  - **Context:** used during the chat communications
+  - **Meaning:** tells that the other player wants to end the conversation
+  - **Client -> client data:** nothing
+
+- `GAME_CONNECTION`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_WRONG_IDENTIFIERS`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_ALREADY_CONNECTED`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_REGISTERING`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_USERNAME_NOT_AVAILABLE`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_FAILED_TO_REGISTER`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_REQUEST`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_CANCEL_REQUEST`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `NEW_GAME_SERVER_CONNECTION`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_STARTING`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_PLAYER_GIVE_DECK_NAMES`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_PLAYER_ENTER_TURN`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_PLAYER_LEAVE_TURN`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_OVER`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_CARD_LIMIT_TURN_REACHED`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_NOT_ENOUGH_ENERGY`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_PLAYER_ENERGY_UPDATED`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_PLAYER_HEALTH_UPDATED`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_BOARD_UPDATED`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_OPPONENT_BOARD_UPDATED`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_GRAVEYARD_UPDATED`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_HAND_UPDATED`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_USE_CARD`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_ATTACK_WITH_CREATURE`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `GAME_QUIT_GAME`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_DISCONNECTION`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_CHECK_CONNECTION`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_ASKS_FRIENDS`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_NEW_FRIEND`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_REMOVE_FRIEND`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `NOT_EXISTING_FRIEND`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_RESPONSE_FRIEND_REQUEST`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_GETTING_FRIEND_REQUESTS`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_ASKS_DECKS_LIST`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_EDIT_DECK`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_CREATE_DECK`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_DELETE_DECK`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_ASKS_CARDS_COLLECTION`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `PLAYER_ASKS_LADDER`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `ACKNOWLEDGE`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+
+- `FAILURE`
+  - **Context:** 
+  - **Meaning:** 
+  - **Client -> server data:**
+    - ` ` 
+  - **Server -> client data:**
+    - ` ` 
+    
