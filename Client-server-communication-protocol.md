@@ -21,6 +21,7 @@ The packets are split into several categories, depending on their contexts.
 ### List of categories
 * [Chat](#chat)
 * [Connection/registering](#connectionregistering)
+* [Game starting](#gamestarting)
 ### Chat
 - `CHAT_PLAYER_IP`
   - **Context:** used in pre-chat communications
@@ -85,21 +86,17 @@ The packets are split into several categories, depending on their contexts.
   - **Meaning:** a new user wants to register but another error than `GAME_USERNAME_NOT_AVAILABLE` occurred
   - **Server -> client data:** nothing
 
+### Game starting
+
 - `GAME_REQUEST`
-  - **Context:** 
-  - **Meaning:** 
-  - **Client -> server data:**
-    - ` ` 
-  - **Server -> client data:**
-    - ` ` 
+  - **Context:** used in the lobby
+  - **Meaning:** a player asks to find an opponent
+  - **Client -> server data:** nothing
 
 - `GAME_CANCEL_REQUEST`
-  - **Context:** 
-  - **Meaning:** 
-  - **Client -> server data:**
-    - ` ` 
-  - **Server -> client data:**
-    - ` ` 
+  - **Context:** used in the lobby
+  - **Meaning:** a player asks to leave the lobby
+  - **Client -> server data:** nothing
 
 - `NEW_GAME_SERVER_CONNECTION`
   - **Context:** 
