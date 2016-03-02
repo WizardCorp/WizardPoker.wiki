@@ -22,6 +22,7 @@ The packets are split into several categories, depending on their contexts.
 * [Chat](#chat)
 * [Connection/registering](#connectionregistering)
 * [Game starting](#gamestarting)
+
 ### Chat
 - `CHAT_PLAYER_IP`
   - **Context:** used in pre-chat communications
